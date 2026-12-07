@@ -1,0 +1,18 @@
+{
+ "note": "Settings of the re-run and of the use / hold / closer-check decision (rerun.py). The command runs in a fresh work folder holding the pipeline under pipeline_dest and the data under input_name; the pipeline writes result_file under output_name.",
+ "command": ["{python}", "output/pipeline/run.py", "rerun_input", "rerun_out"],
+ "pipeline_dest": "output/pipeline",
+ "entry": "run.py",
+ "input_name": "rerun_input",
+ "output_name": "rerun_out",
+ "result_file": "result.json",
+ "err_suffix": "_err",
+ "timeout_s": 10800,
+ "reproduce_rel_tol": 1e-6,
+ "reproduce_abs_tol": 1e-9,
+ "hardcoded_min_decimals": 2,
+ "hardcoded_skip_suffixes": ["_err"],
+ "recovery": {"pass_classes": ["within_data", "outside_data_within_method"],
+              "per_quantity": {},
+              "note": "per_quantity: {name: {\"data\": tolerance, \"method\": tolerance}} in the quantity's own units. A known-values file can carry {\"tolerances\": {\"data\": {...}, \"method\": {...}}} instead. A quantity with no tolerance is judged tolerance_missing (closer check)."}
+}

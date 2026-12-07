@@ -1,0 +1,5 @@
+{
+  "name": "spara",
+  "version": "0.9.0-rc",
+  "description": "Delegating astronomical data analysis to an agent: a brief before, an analysis skill during, fixed follow-up questions after."
+}
