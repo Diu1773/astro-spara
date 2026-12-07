@@ -1,8 +1,36 @@
 # astro-spara
 
-Guidance, checklists and follow-up questions to hand to an AI coding agent together with an
-astronomical data analysis task. It plugs into an agent you already use (Claude Code, Codex,
-or any agent that accepts a prompt) and does not replace it.
+**SPARA** stands for *Standard Protocol for Agentic Research in Astronomy*.
+
+It is a set of guidance, checklists and follow-up questions to hand to an AI coding agent
+together with an astronomical data analysis task. It plugs into an agent you already use
+(Claude Code, Codex, or any agent that accepts a prompt) and does not replace it.
+
+What it asks of the agent, in short:
+
+1. Before the analysis, write down the purpose, the data, the outputs and the conditions under
+   which a quantity cannot be determined (`/spara:brief`).
+2. During the analysis, follow a checklist from calibration to validation and record the
+   evidence for each item.
+3. After the analysis, answer fixed questions about the result, and have a session that did
+   not do the analysis run it again (`/spara:verify`, `/spara:rerun`).
+
+## Quick start
+
+```
+git clone https://github.com/Diu1773/astro-spara
+cd astro-spara
+python build.py
+```
+
+Then pick one:
+
+- **Claude Code:** copy `dist/claude-skill/spara/` into `~/.claude/skills/`.
+- **Codex:** copy `dist/AGENTS.md` to the root of your working directory.
+- **Any other agent:** paste `dist/prompt_prefix_cluster.txt` or
+  `dist/prompt_prefix_lightcurve.txt` before your task prompt.
+
+The other forms and the plugin commands are listed under [Delivery forms](#delivery-forms).
 
 <p align="center">
   <img src="figures/benchmark_baseline.png" width="860" alt="Scores and cost of six agent configurations on nine synthetic open clusters">

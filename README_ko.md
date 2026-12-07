@@ -1,5 +1,7 @@
 # astro-spara (한국어 안내)
 
+SPARA는 Standard Protocol for Agentic Research in Astronomy(천문학의 에이전트 연구를 위한 표준 절차)의 머리글자다.
+
 ![여섯 설정의 점수와 비용](figures/benchmark_baseline.png)
 
 그림은 이 묶음을 쓰지 않은 실행 108회의 결과다(가상 산개성단 아홉 개, 성단마다 두 번). 수치와 설명은 [README.md](README.md)에 있다.
