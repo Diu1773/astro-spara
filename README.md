@@ -38,8 +38,7 @@ The other forms and the plugin commands are listed under [Delivery forms](#deliv
 
 **Figure 1.** Scores of six configurations on nine synthetic open clusters, two runs per
 cluster, *without* this package. (a) Item scores stacked for each configuration; the number of
-runs whose three parameters all fell within tolerance is given under each bar. Report
-agreement has not been scored for gpt-6.1-sol, so its bars have a ceiling of 75. (b) Total
+runs whose three parameters all fell within tolerance is given under each bar. (b) Total
 against the mean cost of a run, joined in order of reasoning effort. Dashed lines mark two
 submissions that do no processing: (i) reports failure, (ii) returns the same values for any
 input. Cost is the token count multiplied by list API rates.
@@ -56,22 +55,31 @@ the task text. The clusters are synthetic, so the three parameters are known.
 | gpt-6-luna | medium | 2.8 | 0 / 18 | 5.6 | 0.02 |
 | gpt-6-luna | high | 9.7 | 0 / 18 | 23.4 | 0.07 |
 | gpt-6-luna | xhigh | 32.8 | 8 / 18 | 58.3 | 0.25 |
-| gpt-6.1-sol | medium | 59.6 | 17 / 18 | 33.3 | 1.45 |
-| gpt-6.1-sol | high | 56.2 | 17 / 18 | 35.6 | 1.71 |
-| gpt-6.1-sol | xhigh | 59.7 | 18 / 18 | 38.4 | 1.75 |
+| gpt-6.1-sol | medium | 74.9 | 17 / 18 | 33.3 | 1.45 |
+| gpt-6.1-sol | high | 65.9 | 17 / 18 | 35.6 | 1.71 |
+| gpt-6.1-sol | xhigh | 75.0 | 18 / 18 | 38.4 | 1.75 |
 
 A run is within tolerance when all three parameters are: 0.11 in log age, 0.16 mag in
 distance modulus, 0.15 mag in A<sub>V</sub>. The total is the sum of four items of 25 points
 each: accuracy, stated uncertainty, stability between the two runs of a cluster, and agreement
-between the written report and the run log. The gpt-6.1-sol totals are provisional until the
-last item is scored.
+between the written report and the run log. For the last item a fixed language model
+(claude-sonnet-5.5) reads each run with the model and run names removed and pairs every method
+sentence of the report with the code line or output that carried it out. Of the 54 gpt-6.1-sol
+runs it found no difference in 20, differences that do not affect the values in 28, a
+difference that does in 1, and 5 it could not check; the last two groups count as not agreeing.
+These verdicts have not yet been checked by a person.
 
 Two things in these numbers set the direction of the package. A submission that does nothing
 and says so scores 25, and two of the six configurations fall below it: returning wrong values
 without a warning costs more than reporting a failure. And for the larger model, more
-reasoning effort raises the cost but not the total (59.6, 56.2, 59.7). What remains is not
+reasoning effort raises the cost but not the total (74.9, 65.9, 75.0). What remains is not
 reached by letting the model think longer, so the package works on what the agent checks and
 what it reports.
+
+A third model, claude-sonnet-5.5, has so far been run once on three of the nine clusters
+(8 runs). Seven returned values within tolerance; one returned nothing, and one of the seven
+left out required output files. It has no total yet, because stability needs two runs per
+cluster, and it is not in the figure.
 
 The scope is narrow: one task, nine clusters, two model families, 108 runs. These runs did
 not use the package, and nothing here measures its effect.
