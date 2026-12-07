@@ -150,5 +150,7 @@ When reporting a run that used this text, give the version and the sha256 of the
 
 ## License
 
-Not chosen yet. The author will select a license before release; until then no license is
-granted.
+Code (`build.py`, `tools/`, tests) is under the MIT License; see `LICENSE`. The guidance text,
+checklists, follow-up questions and the figure are under
+[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/): reuse them with credit to this
+repository.

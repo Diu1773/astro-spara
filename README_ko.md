@@ -65,7 +65,7 @@ python -X utf8 -m unittest test_build -v
 
 ## 라이선스
 
-아직 정하지 않았다. 공개 전에 저자가 고른다. 그때까지는 어떤 이용 허락도 주지 않은 상태다.
+코드(`build.py`, `tools/`, 시험)는 MIT 라이선스다(`LICENSE`). 지침, 점검 목록, 질문, 그림은 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)이며, 이 저장소를 밝히고 쓰면 된다.
 
 ## 질문의 한국어 원문과 영어 문장
 
