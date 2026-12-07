@@ -1,8 +1,54 @@
-# spara
+# astro-spara
 
-Guidance text to hand to an AI agent together with an astronomical data analysis task, a
-command that writes a task brief before the analysis, and fixed questions to send after the
-agent returns its result. It consists of:
+Guidance, checklists and follow-up questions to hand to an AI coding agent together with an
+astronomical data analysis task. It plugs into an agent you already use (Claude Code, Codex,
+or any agent that accepts a prompt) and does not replace it.
+
+<p align="center">
+  <img src="figures/benchmark_baseline.png" width="860" alt="Scores and cost of six agent configurations on nine synthetic open clusters">
+</p>
+
+**Figure 1.** Scores of six configurations on nine synthetic open clusters, two runs per
+cluster, *without* this package. (a) Item scores stacked for each configuration; the number of
+runs whose three parameters all fell within tolerance is given under each bar. Report
+agreement has not been scored for gpt-6.1-sol, so its bars have a ceiling of 75. (b) Total
+against the mean cost of a run, joined in order of reasoning effort. Dashed lines mark two
+submissions that do no processing: (i) reports failure, (ii) returns the same values for any
+input. Cost is the token count multiplied by list API rates.
+([PDF](figures/benchmark_baseline.pdf))
+
+## Where an unguided agent stands
+
+The figure is the starting point for this package. An agent was given raw CCD frames of a
+star cluster and asked for its age, distance modulus and extinction, with no guidance beyond
+the task text. The clusters are synthetic, so the three parameters are known.
+
+| Model | Reasoning effort | Total (of 100) | Runs within tolerance | Median time (min) | Mean cost per run (USD) |
+|---|---|---:|---:|---:|---:|
+| gpt-6-luna | medium | 2.8 | 0 / 18 | 5.6 | 0.02 |
+| gpt-6-luna | high | 9.7 | 0 / 18 | 23.4 | 0.07 |
+| gpt-6-luna | xhigh | 32.8 | 8 / 18 | 58.3 | 0.25 |
+| gpt-6.1-sol | medium | 59.6 | 17 / 18 | 33.3 | 1.45 |
+| gpt-6.1-sol | high | 56.2 | 17 / 18 | 35.6 | 1.71 |
+| gpt-6.1-sol | xhigh | 59.7 | 18 / 18 | 38.4 | 1.75 |
+
+A run is within tolerance when all three parameters are: 0.11 in log age, 0.16 mag in
+distance modulus, 0.15 mag in A<sub>V</sub>. The total is the sum of four items of 25 points
+each: accuracy, stated uncertainty, stability between the two runs of a cluster, and agreement
+between the written report and the run log. The gpt-6.1-sol totals are provisional until the
+last item is scored.
+
+Two things in these numbers set the direction of the package. A submission that does nothing
+and says so scores 25, and two of the six configurations fall below it: returning wrong values
+without a warning costs more than reporting a failure. And for the larger model, more
+reasoning effort raises the cost but not the total (59.6, 56.2, 59.7). What remains is not
+reached by letting the model think longer, so the package works on what the agent checks and
+what it reports.
+
+The scope is narrow: one task, nine clusters, two model families, 108 runs. These runs did
+not use the package, and nothing here measures its effect.
+
+## Contents
 
 - `core.md`: ten judgment principles and a machine-readable report format (placeholders only).
 - `checks_common.md`: checklist items for every task (working rules G1–G7, calibration to
